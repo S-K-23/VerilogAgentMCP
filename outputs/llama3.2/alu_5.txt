@@ -1,0 +1,17 @@
+Module alu (
+    input [7:0] a,
+    input [7:0] b,
+    input [2:0] op,
+    output [7:0] y,
+    output zero
+); 
+
+    assign y[6] = 1;
+    assign y[5] = (a < b) ? 1 : 0;
+    assign y[4] = a & b;
+    assign y[3] = a | b;
+    assign y[2] = a ^ b;
+    assign y[1] = (a + b)[7:0];
+    assign y[0] = (a - b)[7:0];
+
+    assign zero = ~y;

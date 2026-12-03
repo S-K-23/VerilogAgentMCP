@@ -1,0 +1,35 @@
+Module alu (
+    input [7:0] a,
+    input [7:0] b,
+    input [2:0] op,
+    output [7:0] y,
+    output zero
+); 
+
+    assign y[7] = 1'b0;
+    assign y[6] = (op == 3 || op == 4 || op == 5) ? 1'b1 : 1'b0;
+
+    assign y[5] = (op == 2) ? a[5] & b[5] : 1'b0;
+
+    assign y[4] = (op == 2) ? a[4] & b[4] : 1'b0;
+
+    assign y[3] = (op == 2) ? a[3] & b[3] : 1'b0;
+
+    assign y[2] = (op == 2) ? a[2] & b[2] : 1'b0;
+
+    assign y[1] = (op == 2) ? a[1] & b[1] : 1'b0;
+
+    assign y[0] = (op == 2) ? a[0] & b[0] : 1'b0;
+
+    assign zero = ~y[7]; 
+
+    case(op)
+        0: y = a + b;
+        1: y = a - b;
+        2: y = a & b;
+        3: y = a | b;
+        4: y = a ^ b;
+        5: y = (a < b) ? 1'b1 : 1'b0;
+        6: y = a << (b[2] + b[1] + b[0]);
+        7: y = 1'b0;
+    endcase

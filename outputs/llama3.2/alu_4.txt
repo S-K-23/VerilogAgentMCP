@@ -1,0 +1,27 @@
+module alu(a [7:0], b [7:0], op [2:0], y [7:0], zero); 
+
+    assign y[7] = 0;
+    assign zero = ~y[7];
+
+    case (op)
+        0: y[7:0] = a[7:0] + b[7:0];
+        1: y[7:0] = a[7:0] - b[7:0];
+        2: for(int i=0; i<8; i++) begin
+                y[i] = (a[i] & b[i]);
+            end;
+        3: for(int i=0; i<8; i++) begin
+                y[i] = (a[i] | b[i]);
+            end;
+        4: for(int i=0; i<8; i++) begin
+                y[i] = (a[i] ^ b[i]);
+            end;
+        5: for(int i=0; i<8; i++) begin
+                y[i] = (a[i] < b[i]) ? 1 : 0;
+            end;
+        6: for(int i=3; i>=0; i--) begin
+                y[i] = a[i] << b[2*i];
+            end;
+        7: y[7:0] = 0;
+    endcase;
+
+endmodule

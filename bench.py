@@ -33,7 +33,7 @@ def ask_ollama(model, temp, prompt):
         }
     )
 
-    return response.message.content, response.prompt_eval_count + response.eval_count, response.total_duration / 1e9
+    return response.message.content, response.prompt_eval_count,  response.eval_count, response.total_duration / 1e9
 
 
 def extract_verilog(reply):
@@ -43,7 +43,7 @@ def extract_verilog(reply):
 
 def run_testbench(module, code):
     if code is None:
-        return 'NO_CODE'
+        return "NO_CODE", ""
     with tempfile.TemporaryDirectory() as tmp:
         design = Path(tmp) / f"{module}.v"
         sim = Path(tmp) / "sim"

@@ -1,0 +1,16 @@
+```verilog
+module alu(
+    input [7:0] a,
+    input [7:0] b,
+    input [2:0] op,
+    output [7:0] y,
+    output zero
+);
+
+    assign y[7:4] = 0;
+    assign y[3:0] = (op == 6) ? a << b[2:0] : (op == 5) ? (a < b) ? 1 : 0;
+
+    assign zero = ~y;
+
+endmodule
+```

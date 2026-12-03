@@ -1,0 +1,26 @@
+Module seq_detect(
+    input clk,
+    input rst,
+    input din[3:0],
+    output found
+); 
+
+    reg [3:0] state;
+    reg [3:0] prev_state;
+    reg found_prev;
+
+    always @(posedge clk) begin
+        if (rst == 1)
+            state <= 4'b0000;
+        else if (din[2] == 1 && din[1] == 0 && din[0] == 1 && din[3] == 1)
+            state <= 4'b1011;
+        else if (state == 4'b1011)
+            prev_state <= state;
+        else
+            prev_state <= 4'b0000;
+
+        found_prev <= found;
+        found <= (prev_state == 4'b1011);
+    end
+
+endmodule
